@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10091f"><title>KAMMI — Midnight Puzzle Quest</title>
+<style>
+:root{color-scheme:dark;--bg:#10091f;--panel:#1d1231;--panel2:#291943;--line:#543878;--lav:#d7c2ff;--purple:#8957e8;--white:#fff;--gold:#ffd98a}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -20%,#402363 0%,#1a102d 45%,var(--bg) 82%);color:#fff;font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}button{font:inherit;color:#fff;border:1px solid #a27de5;background:linear-gradient(135deg,#8957e8,#5c359e);border-radius:12px;padding:11px 16px;font-weight:750;cursor:pointer;box-shadow:0 5px 18px #08031166}button:hover{filter:brightness(1.12)}button:disabled{opacity:.45;cursor:not-allowed;filter:none}.secondary{background:#2a1a43;border-color:#65468d}.hidden{display:none!important}
+header{max-width:1120px;margin:auto;padding:22px 20px 12px;display:flex;justify-content:space-between;align-items:center;gap:14px}.brand{font-size:29px;font-weight:950;letter-spacing:.18em}.brand span{color:var(--lav)}.tag,.eyebrow{color:var(--lav);font-size:11px;letter-spacing:.15em;text-transform:uppercase;font-weight:800}
+main{max-width:1120px;margin:auto;padding:8px 20px 40px}.screen{display:none}.screen.active{display:block}.panel,.stat{background:linear-gradient(150deg,#281941,#1a102c);border:1px solid var(--line);border-radius:18px;box-shadow:0 12px 34px #08031155}.panel{padding:19px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:8px 0 15px}.stat{padding:12px 14px}.stat small{display:block;color:#fff;font-size:11px;letter-spacing:.1em;text-transform:uppercase}.stat strong{font-size:21px}.introhero{max-width:760px;margin:clamp(30px,9vh,90px) auto;padding:clamp(26px,7vw,62px);text-align:center;position:relative;overflow:hidden}.introhero .love{font-size:clamp(42px,9vw,68px);margin-bottom:12px}.introhero h1{font-size:clamp(29px,6vw,46px);line-height:1.2;margin:8px 0 18px;letter-spacing:.01em}.introhero p{font-size:clamp(16px,2.6vw,19px);line-height:1.85;max-width:620px;margin:0 auto 25px}.introhero .signature{color:var(--lav);font-weight:800;margin-top:20px}.homehero{padding:clamp(24px,6vw,60px);text-align:center;position:relative;overflow:hidden}.homehero:before{content:"✦      ✧       ✦";position:absolute;top:17px;left:0;right:0;color:#bfa0f5;letter-spacing:2em;opacity:.6}.homehero h1{font-size:clamp(38px,8vw,66px);letter-spacing:.13em;margin:12px 0 0}.homehero p{max-width:600px;margin:10px auto 22px;color:#fff}.heroicon{font-size:60px;margin-top:15px}.homefacts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}.fact{padding:15px;text-align:center;background:#211533;border:1px solid var(--line);border-radius:14px}.fact strong{display:block;font-size:23px}.fact span{font-size:11px;color:#fff;text-transform:uppercase;letter-spacing:.08em}
+h1,h2,h3,p{color:#fff}h1{font-size:25px;margin:2px 0 6px}h2{font-size:18px;margin:0 0 9px}p{margin:6px 0 13px}.muted{color:#fff;opacity:.82}.game-layout{display:grid;grid-template-columns:minmax(280px,1fr) 300px;gap:15px;align-items:start}.stagehead{display:flex;justify-content:space-between;gap:12px}.progress{height:9px;background:#10091d;border-radius:99px;overflow:hidden;margin:13px 0 16px;border:1px solid #543878}.progress>div{height:100%;width:0;background:linear-gradient(90deg,#8957e8,#e0caff);transition:width .2s}.board-wrap{max-width:520px;margin:auto;touch-action:none}.board{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;aspect-ratio:1;background:#10091f;border:1px solid #65468d;border-radius:14px;padding:6px;user-select:none}.cell{border-radius:5px;background:#2c1d43;border:1px solid #3b2855;aspect-ratio:1;min-width:0}.cell.filled{background:linear-gradient(145deg,#d8c5ff,#8555d6);border-color:#e7d9ff;box-shadow:inset 0 1px 3px #fff7,0 2px 5px #08031188}.cell.preview{background:#c4a5ffad;border-color:#fff}.tray{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}.piece{min-height:90px;border:1px solid #543878;background:#241638;border-radius:12px;display:flex;align-items:center;justify-content:center;touch-action:none;padding:8px;cursor:grab}.piece.used{opacity:.24;cursor:default}.piece.dragging{outline:2px solid var(--lav)}.shape{display:grid;gap:3px;grid-template-columns:repeat(var(--cols),15px);grid-template-rows:repeat(var(--rows),15px);flex:none}.mini{width:15px;height:15px;border-radius:3px;background:linear-gradient(145deg,#e0d0ff,#8957e8)}.empty{width:15px;height:15px}.hint{font-size:12px;opacity:.85;margin-top:9px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.sidebox{border-top:1px solid var(--line);margin-top:15px;padding-top:14px}.chests{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.chestmark{background:#211533;border:1px solid #65468d;border-radius:10px;text-align:center;padding:9px 2px;font-size:21px}.chestmark small{display:block;font-size:10px}.chestmark.open{background:#49331f;border-color:#d6aa5e}.chestmark.locked{opacity:.55}.notice{background:#30204a;border:1px solid #7655a0;border-radius:12px;padding:12px}.treasurechoices{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px 0}.treasure{font-size:45px;padding:20px 8px;background:linear-gradient(150deg,#49306b,#241638);border:1px solid #a27de5;border-radius:16px;min-height:145px}.treasure span{display:block;font-size:12px;margin-top:7px}.prizecard{text-align:center;padding:25px;background:#291943;border:1px solid #a27de5;border-radius:18px}.prizecard .big{font-size:58px}.victory{text-align:center;padding:clamp(24px,6vw,55px)}.victory .crown{font-size:70px}.victory h1{font-size:clamp(30px,6vw,48px)}.drag-ghost{position:fixed;z-index:20;pointer-events:none;opacity:.92;filter:drop-shadow(0 8px 16px #000b)}.drag-ghost .mini{background:linear-gradient(145deg,#fff0b8,#a77aff);outline:1px solid #fff}.modalback{position:fixed;inset:0;background:#080311df;display:none;align-items:center;justify-content:center;padding:18px;z-index:9}.modal{max-width:440px;width:100%;text-align:center;background:#241638;border:1px solid #a27de5;border-radius:20px;padding:25px;box-shadow:0 20px 70px #000b}.modal .emoji{font-size:50px}.modal p{line-height:1.6}.footer{text-align:center;font-size:11px;opacity:.75;margin:18px 0}.pill{display:inline-block;border:1px solid #7655a0;background:#30204a;border-radius:99px;padding:4px 9px;font-size:11px}
+@media(max-width:760px){header{padding:16px 13px 8px}main{padding:8px 12px 30px}.stats{grid-template-columns:repeat(2,1fr)}.game-layout{grid-template-columns:1fr}.side{display:grid;grid-template-columns:1fr 1fr;gap:12px}.sidebox{margin:0;padding:0;border:0}.panel{padding:13px}.board-wrap{max-width:480px}}
+@media(max-width:430px){.brand{font-size:24px}.stat strong{font-size:18px}.treasure{font-size:35px;min-height:120px}.mini,.empty{width:13px;height:13px}.piece{min-height:76px}.side{grid-template-columns:1fr}}
+</style></head>
+<body>
+<header><div><div class="brand">KAM<span>MI</span></div><div class="tag">Midnight puzzle adventure</div></div><button id="homeBtn" class="secondary hidden">Home</button></header>
+<main>
+<section id="introScreen" class="screen active">
+ <div class="panel introhero">
+  <div class="love">💜</div>
+  <div class="eyebrow">A little message for you</div>
+  <h1>Hiii my love</h1>
+  <p>hiii my love i miss you so so so much and i can't wait for you to come back and i love you so much so i made a little game. basically everyday you play one stage and every 4 stages you get to pick a treasure chest with a prize in it. and there are 24 for the 24 days until i get to see you. i love you so so much jaan</p>
+  <div class="signature">Made with so much love ✨</div>
+  <button id="introContinueBtn">Open your little game ✦</button>
+ </div>
+</section>
+<section id="homeScreen" class="screen">
+ <div class="panel homehero"><div class="heroicon">🌙</div><div class="eyebrow">A 24-stage treasure quest</div><h1>KAMMI</h1><p>Place the blocks, clear the lines, collect your points and uncover six special treasures. Complete each stage to unlock the next.</p><button id="playBtn">Play Kammi ✦</button>
+ <div class="homefacts"><div class="fact"><strong id="homeStage">1 / 28</strong><span>Current stage</span></div><div class="fact"><strong id="homeTotal">0</strong><span>Total points</span></div><div class="fact"><strong id="homeTreasures">0 / 6</strong><span>Treasures</span></div></div></div>
+ <div class="panel" style="margin-top:14px"><h2>Your treasure collection</h2><p class="muted">Your revealed prizes stay saved in this browser.</p><div id="homePrizeList" class="notice">No prizes unlocked yet. Your first chest awaits at Stage 4.</div></div>
+</section>
+<section id="gameScreen" class="screen">
+ <div class="stats"><div class="stat"><small>Current stage</small><strong id="stageStat">1 / 28</strong></div><div class="stat"><small>Stage points</small><strong id="scoreStat">0</strong></div><div class="stat"><small>Target</small><strong id="targetStat">200</strong></div><div class="stat"><small>Total points</small><strong id="totalStat">0</strong></div></div>
+ <div class="game-layout"><section class="panel"><div class="stagehead"><div><div class="eyebrow" id="stageEyebrow">Stage 01</div><h1>Clear the board. Find the treasure.</h1><p class="muted">Drag a shape onto the grid. Complete full rows or columns for bonus points.</p></div><div style="font-size:27px">✧</div></div>
+ <div class="progress"><div id="progressBar"></div></div><div class="board-wrap"><div class="board" id="board" aria-label="8 by 8 puzzle board"></div></div><div class="tray" id="tray"></div>
+ <div class="hint">Drag a shape from the tray; it follows your pointer or finger. Drop it over the board to place it.</div><div class="actions"><button id="refreshBtn" class="secondary">Refresh shapes</button><button id="howBtn" class="secondary">How to play</button></div></section>
+ <aside class="panel side"><div><h2>✧ Six treasure chests</h2><p class="muted">Choose one chest when you reach each milestone.</p><div class="chests" id="chests"></div><div class="hint">Milestones: 4 · 8 · 12 · 16 · 20 · 24</div></div></div>
+ <div class="sidebox"><h2>✦ Your prizes</h2><div id="prizeList" class="muted">No prizes unlocked yet.</div></div></aside></div>
+</section>
+
+<section id="waitScreen" class="screen">
+ <div class="panel victory">
+  <div class="eyebrow">Your next adventure awaits</div><div class="crown">⏳</div>
+  <h1>Stage <span id="nextStageNum">2</span> is waiting</h1>
+  <p>Stage complete! Your next stage unlocks after the 24-hour countdown. When it reaches zero, press the button below to continue.</p>
+  <div class="notice" style="max-width:360px;margin:18px auto">
+   <div class="eyebrow">Time remaining</div>
+   <div id="countdown" style="font-size:clamp(25px,7vw,36px);font-weight:900;letter-spacing:.08em">24:00:00</div>
+  </div>
+  <button id="unlockNextBtn" disabled>Next stage locked</button>
+  <p class="hint">The next stage will not open automatically. You must press the button once the timer finishes.</p>
+  <button id="waitHomeBtn" class="secondary">Back to home</button>
+ </div>
+</section>
+
+<section id="chestScreen" class="screen"><div class="panel" style="text-align:center;padding:clamp(18px,5vw,38px)"><div class="eyebrow">Treasure milestone unlocked</div><h1 id="chestHeading">You found a treasure!</h1><p id="chestIntro">Choose one of the three chests to reveal your prize.</p><div class="treasurechoices" id="treasureChoices"><button class="treasure" data-choice="0">🎁<span>Choose chest</span></button><button class="treasure" data-choice="1">🎁<span>Choose chest</span></button><button class="treasure" data-choice="2">🎁<span>Choose chest</span></button></div><div id="prizeReveal" class="prizecard hidden"><div class="big" id="prizeEmoji">🎉</div><div class="eyebrow">Your prize</div><h2 id="prizeName">Prize name</h2><p id="prizeCongrats">Congratulations!</p><button id="chestContinue">Next stage</button></div></div></section>
+<section id="victoryScreen" class="screen"><div class="panel victory"><div class="crown">👑</div><div class="eyebrow">The quest is complete</div><h1>YOU DID IT!</h1><p>You completed all 24 stages of Kammi and reached the end of the midnight treasure adventure.</p><div class="homefacts"><div class="fact"><strong>24 / 24</strong><span>Stages completed</span></div><div class="fact"><strong id="finalPoints">0</strong><span>Total points</span></div><div class="fact"><strong id="finalTreasures">7 / 6</strong><span>Rewards unlocked</span></div></div><div id="finalPrizes" class="notice" style="margin:16px 0"></div><button id="victoryHome">Home</button></div></section>
+</main><div class="footer">KAMMI · Midnight puzzle adventure · Progress automatically saved in this browser</div>
+<div class="modalback" id="modal"><div class="modal"><div class="emoji" id="modalEmoji">✨</div><h2 id="modalTitle">Stage complete!</h2><p id="modalText"></p><button id="modalBtn">Continue</button></div></div>
+<script>
+(()=>{
+const $=id=>document.getElementById(id),KEY='kammi-progress-v2',DAY=86400000;
+// A steeper, gently curved target curve makes later stages meaningfully longer.
+ const goals=Array.from({length:24},(_,i)=>i<5?2500:i<10?3000:i<15?3500:i<20?4000:4600);
+const milestones=[4,8,12,16,20,24];
+const rewards=[
+ {name:'Hand-drawn comic strip about us',emoji:'📖'},
+ {name:'Keychain',emoji:'🔑'},
+ {name:'Joke jar',emoji:'😂'},
+ {name:'A letter',emoji:'💌'},
+ {name:'Cookies',emoji:'🍪'},
+ {name:'Surprise!',emoji:'🎁'}
+];
+const shapes=[[[1]],[[1,1]],[[1],[1]],[[1,1,1]],[[1],[1],[1]],[[1,1],[1,1]],[[1,1,1,1]],[[1],[1],[1],[1]],[[1,0],[1,1]],[[0,1],[1,1]],[[1,1,1],[0,1,0]],[[1,0],[1,0],[1,1]],[[0,1],[0,1],[1,1]],[[1,1,0],[0,1,1]],[[1,1,1],[1,0,0]],[[1,1],[0,1],[0,1]]];
+const blank=()=>Array(64).fill(0);
+function initial(){return {stage:1,completed:[],total:0,score:0,board:blank(),unlocks:{},lastCompleted:null,claimed:{},prizes:[],finished:false,pendingChest:null,pendingAdvance:false,nextUnlockAt:null,pendingCooldown:false}}
+function read(){try{let s=JSON.parse(localStorage.getItem(KEY));if(!s||typeof s.stage!=='number')return initial();let migrated={...initial(),...s};if(migrated.stage>24){migrated.stage=24;migrated.finished=true;migrated.pendingAdvance=false;migrated.pendingCooldown=false;migrated.pendingChest=null}return migrated}catch{return initial()}}
+let state=read();state.lastCompleted=null;let board=Array.isArray(state.board)&&state.board.length===64?state.board:blank(),pieces=[],drag=null,preview=[];
+function save(){state.board=board;try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){console.warn('Browser storage unavailable',e)};updateStats();updateCollections()}
+function showScreen(name){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));$(name+'Screen').classList.add('active')}
+function target(){return goals[Math.min(23,state.stage-1)]}
+function updateStats(){let t=target();$('stageStat').textContent=`${state.stage} / 24`;$('scoreStat').textContent=state.score.toLocaleString();$('targetStat').textContent=t.toLocaleString();$('totalStat').textContent=state.total.toLocaleString();$('progressBar').style.width=Math.min(100,state.score/t*100)+'%';$('stageEyebrow').textContent=`Stage ${String(state.stage).padStart(2,'0')} · ${state.completed.length} completed`;$('homeStage').textContent=state.finished?'24 / 24':`${state.stage} / 24`;$('homeTotal').textContent=state.total.toLocaleString();$('homeTreasures').textContent=`${Object.keys(state.claimed).length} / 6`;if(state.finished){$('finalPoints').textContent=state.total.toLocaleString();$('finalTreasures').textContent=`${Object.keys(state.claimed).length} / 6`;$('finalPrizes').textContent=state.prizes.join(' · ')}}
+function updateCollections(){let html=state.prizes.length?state.prizes.map((p,i)=>`${rewards[i].emoji} ${p}`).join('<br>'):'No prizes unlocked yet.';$('prizeList').innerHTML=html;$('homePrizeList').innerHTML=html;$('chests').innerHTML='';milestones.forEach((m,i)=>{let d=document.createElement('div');d.className='chestmark '+(state.claimed[m]?'open':'locked');d.innerHTML=(state.claimed[m]?'🏆':'🔒')+`<small>Stage ${m}</small>`;$('chests').append(d)})}
+function renderBoard(){let el=$('board');el.innerHTML='';board.forEach((v,i)=>{let c=document.createElement('div');c.className='cell'+(v?' filled':'');c.dataset.index=i;el.append(c)})}
+function randomShape(){return shapes[Math.floor(Math.random()*shapes.length)]}
+function makePieces(){pieces=[0,1,2].map(i=>({shape:randomShape(),used:false,id:i}));renderTray()}
+function renderTray(){
+  let el=$('tray');el.innerHTML='';
+  pieces.forEach((p,i)=>{
+   let box=document.createElement('div');
+   box.className='piece'+(p.used?' used':'');
+   let sh=document.createElement('div');sh.className='shape';
+   sh.style.setProperty('--cols',p.shape[0].length);
+   sh.style.setProperty('--rows',p.shape.length);
+   p.shape.forEach((row,y)=>row.forEach((v,x)=>{
+    let d=document.createElement('div');d.className=v?'mini':'empty';
+    d.dataset.x=x;d.dataset.y=y;sh.append(d)
+   }));
+   box.append(sh);
+   if(!p.used)box.addEventListener('pointerdown',e=>startDrag(e,i));
+   el.append(box)
+  })
+ }
+ function startDrag(e,i){
+  if(pieces[i].used)return;
+  const shapeEl=e.currentTarget.querySelector('.shape');
+  const hit=e.target.closest('.mini,.empty');
+  let gx=0,gy=0;
+  if(hit){gx=Number(hit.dataset.x)||0;gy=Number(hit.dataset.y)||0}
+  const shapeRect=shapeEl.getBoundingClientRect();
+  const hitRect=hit?hit.getBoundingClientRect():null;
+  const cellW=hitRect?hitRect.width:15,cellH=hitRect?hitRect.height:15;
+  const offsetX=hitRect?hitRect.left-shapeRect.left+cellW/2:shapeRect.width/2;
+  const offsetY=hitRect?hitRect.top-shapeRect.top+cellH/2:shapeRect.height/2;
+  drag={i,pointer:e.pointerId,grabX:gx,grabY:gy,offsetX,offsetY};
+  const ghost=document.createElement('div');ghost.className='drag-ghost shape';
+  ghost.style.setProperty('--cols',pieces[i].shape[0].length);
+  ghost.style.setProperty('--rows',pieces[i].shape.length);
+  pieces[i].shape.forEach(row=>row.forEach(v=>{
+   let d=document.createElement('div');d.className=v?'mini':'empty';ghost.append(d)
+  }));
+  document.body.append(ghost);drag.ghost=ghost;
+  moveGhost(e.clientX,e.clientY);
+  e.preventDefault()
+ }
+ function moveGhost(x,y){
+  if(!drag?.ghost)return;
+  drag.ghost.style.left=(x-drag.offsetX)+'px';
+  drag.ghost.style.top=(y-drag.offsetY)+'px'
+ }
+function cellsFor(shape,origin){let r=Math.floor(origin/8),c=origin%8,out=[];for(let y=0;y<shape.length;y++)for(let x=0;x<shape[y].length;x++)if(shape[y][x]){let rr=r+y,cc=c+x;if(rr>7||cc>7)return null;let n=rr*8+cc;if(board[n])return null;out.push(n)}return out}
+function boardCellAt(x,y){
+  const el=$('board'),r=el.getBoundingClientRect(),cs=getComputedStyle(el);
+  const padL=parseFloat(cs.paddingLeft)||0,padT=parseFloat(cs.paddingTop)||0;
+  const gap=parseFloat(cs.gap)||0;
+  const innerW=r.width-padL-(parseFloat(cs.paddingRight)||0);
+  const innerH=r.height-padT-(parseFloat(cs.paddingBottom)||0);
+  const cellW=(innerW-gap*7)/8,cellH=(innerH-gap*7)/8;
+  const localX=x-r.left-padL,localY=y-r.top-padT;
+  if(localX<0||localY<0||localX>=innerW||localY>=innerH)return null;
+  const c=Math.floor(localX/(cellW+gap)),row=Math.floor(localY/(cellH+gap));
+  if(c<0||c>7||row<0||row>7)return null;
+  const withinX=localX-c*(cellW+gap),withinY=localY-row*(cellH+gap);
+  if(withinX>cellW||withinY>cellH)return null;
+  return {row,col:c,index:row*8+c}
+ }
+ function clearPreview(){preview.forEach(n=>$('board').children[n]?.classList.remove('preview'));preview=[]}
+ document.addEventListener('pointermove',e=>{
+  if(!drag)return;
+  moveGhost(e.clientX,e.clientY);clearPreview();
+  let hit=boardCellAt(e.clientX,e.clientY);
+  if(hit){
+   let rr=hit.row-drag.grabY,cc=hit.col-drag.grabX;
+   if(rr>=0&&cc>=0&&rr<8&&cc<8){
+    let cs=cellsFor(pieces[drag.i].shape,rr*8+cc);
+    if(cs){preview=cs;cs.forEach(n=>$('board').children[n]?.classList.add('preview'))}
+   }
+  }
+ });
+ document.addEventListener('pointerup',e=>{
+  if(!drag)return;
+  let d=drag,hit=boardCellAt(e.clientX,e.clientY);
+  drag=null;if(d.ghost)d.ghost.remove();clearPreview();renderTray();
+  if(hit){
+   let rr=hit.row-d.grabY,cc=hit.col-d.grabX;
+   if(rr>=0&&cc>=0&&rr<8&&cc<8)place(d.i,rr*8+cc)
+  }
+ });
+function place(i,origin){let cells=cellsFor(pieces[i].shape,origin);if(!cells)return;cells.forEach(n=>board[n]=1);let gained=cells.length*10,rows=[],cols=[];for(let r=0;r<8;r++)if(board.slice(r*8,r*8+8).every(Boolean))rows.push(r);for(let c=0;c<8;c++)if(Array.from({length:8},(_,r)=>board[r*8+c]).every(Boolean))cols.push(c);let clearing=new Set();rows.forEach(r=>{for(let c=0;c<8;c++)clearing.add(r*8+c)});cols.forEach(c=>{for(let r=0;r<8;r++)clearing.add(r*8+c)});if(clearing.size){gained+=clearing.size*5+rows.length*30+cols.length*30;clearing.forEach(n=>board[n]=0)}state.score+=gained;state.total+=gained;pieces[i].used=true;renderBoard();renderTray();save();if(state.score>=target()){completeStage();return}if(pieces.every(p=>p.used))makePieces();if(!hasMove())showModal('🧩','No available placement','Refresh your shapes to continue. Your current score is safe.','Refresh shapes',()=>{closeModal();makePieces()})}
+function hasMove(){return pieces.some(p=>!p.used&&board.some((_,i)=>cellsFor(p.shape,i)))}
+function showModal(emoji,title,text,btn,fn){$('modalEmoji').textContent=emoji;$('modalTitle').textContent=title;$('modalText').textContent=text;$('modalBtn').textContent=btn;$('modalBtn').onclick=fn;$('modal').style.display='flex'}
+function closeModal(){$('modal').style.display='none'}
+function completeStage(){
+ if(state.completed.includes(state.stage))return;
+ let n=state.stage;
+ state.completed.push(n);
+ state.score=target();
+ state.board=blank();board=state.board;pieces=[];
+ state.pendingAdvance=true;
+ if(state.stage<24&&!state.nextUnlockAt)state.nextUnlockAt=Date.now()+DAY;
+ save();renderBoard();
+ showStageComplete()
+}
+function showStageComplete(){
+ const n=state.stage;
+ const milestone=milestones.includes(n);
+ const isFinal=n===24;
+ const message=isFinal
+  ?`You reached ${target().toLocaleString()} points and completed all 24 stages. Choose your final treasure!`
+  :milestone
+   ?`You reached ${target().toLocaleString()} points. Stage ${n} is complete! Your treasure chest is waiting.`
+   :`You reached ${target().toLocaleString()} points. Stage ${n} is complete!`;
+ showModal('🎉','Stage complete!',message,
+  milestone?'Choose your treasure':isFinal?'Finish quest':'Next stage',
+  ()=>{
+   closeModal();
+   state.pendingAdvance=false;
+   if(isFinal && !milestone){save();finishGame();return}
+   if(milestone){state.pendingCooldown=!isFinal;state.pendingChest=n;save();startChest(n);return}
+   state.pendingCooldown=true;save();showWait()
+  })
+}
+function startChest(n){
+ let idx=milestones.indexOf(n);
+ $('chestHeading').textContent=`Stage ${n} complete — treasure time!`;
+ $('chestIntro').textContent='Choose one of the three chests. Every chest at this milestone contains the same prize.';
+ $('treasureChoices').classList.remove('hidden');$('prizeReveal').classList.add('hidden');
+ $('treasureChoices').querySelectorAll('button').forEach(b=>{
+  b.disabled=false;b.textContent='🎁';
+  let span=document.createElement('span');span.textContent='Choose chest';b.append(span);
+  b.onclick=()=>revealChest(n,idx,Number(b.dataset.choice))
+ });
+ showScreen('chest')
+}
+function revealChest(n,idx,choice){
+ if(state.claimed[n])return;
+ let prize=rewards[idx];
+ state.claimed[n]={choice,prize:prize.name,claimedAt:Date.now()};
+ state.prizes[idx]=prize.name;state.pendingChest=null;save();
+ $('treasureChoices').classList.add('hidden');$('prizeReveal').classList.remove('hidden');
+ $('prizeEmoji').textContent=prize.emoji;$('prizeName').textContent=prize.name;
+ $('prizeCongrats').textContent=`Congratulations! You revealed chest ${choice+1} and unlocked your Stage ${n} reward. This prize is now saved to your collection.`;
+ $('chestContinue').textContent=n===24?'Finish quest':'View countdown';$('chestContinue').onclick=()=>{if(n===24){finishGame();return}state.pendingCooldown=true;save();showWait()};
+ updateCollections()
+}
+function showWait(){
+ if(state.stage>=24){finishGame();return}
+ $('nextStageNum').textContent=state.stage+1;
+ showScreen('wait');
+ updateCountdown()
+}
+function updateCountdown(){
+ if(!state.nextUnlockAt)return;
+ const left=Math.max(0,state.nextUnlockAt-Date.now());
+ const s=Math.floor(left/1000),h=Math.floor(s/3600),m=Math.floor(s%3600/60),sec=s%60;
+ $('countdown').textContent=`${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(sec).padStart(2,'0')}`;
+ const ready=left<=0;
+ $('unlockNextBtn').disabled=!ready;
+ $('unlockNextBtn').textContent=ready?'Unlock next stage':'Next stage locked';
+}
+function advanceStage(){
+ if(state.stage>=24){finishGame();return}
+ if(!state.nextUnlockAt||Date.now()<state.nextUnlockAt)return;
+ state.stage++;state.score=0;board=blank();state.board=board;
+ state.nextUnlockAt=null;state.pendingCooldown=false;state.pendingAdvance=false;state.pendingChest=null;
+ save();makePieces();renderBoard();showScreen('game')
+}
+function finishGame(){state.finished=true;state.pendingChest=null;save();showScreen('victory')}
+function openGame(){if(state.finished){showScreen('victory');return}if(state.pendingAdvance){showScreen('game');showStageComplete();return}if(state.pendingChest){startChest(state.pendingChest);return}if(state.pendingCooldown){showWait();return}showScreen('game');renderBoard();renderTray();updateStats()}
+$('introContinueBtn').onclick=()=>{$('homeBtn').classList.remove('hidden');renderHome();showScreen('home')};$('playBtn').onclick=openGame;$('homeBtn').onclick=()=>{renderHome();showScreen('home')};$('victoryHome').onclick=()=>{renderHome();showScreen('home')};$('waitHomeBtn').onclick=()=>{renderHome();showScreen('home')};$('unlockNextBtn').onclick=()=>advanceStage();
+function renderHome(){updateStats();updateCollections()}
+$('refreshBtn').onclick=()=>{makePieces();save()};$('howBtn').onclick=()=>showModal('🧩','How to play','Drag one of the three shapes onto the 8 × 8 board. Shapes cannot overlap or extend beyond the board. Each placed block earns 10 points. Full rows and columns give bonus points. Reach the target to complete the stage. Targets rise more steeply as you progress. After completing a stage, wait 24 hours. When the timer ends, press Unlock next stage to continue.','Got it',closeModal);
+$('chestContinue').onclick=()=>showWait();
+makePieces();renderBoard();renderHome();setInterval(()=>{if(state.pendingCooldown&&document.getElementById('waitScreen').classList.contains('active'))updateCountdown()},1000);if(state.finished)showScreen('victory');else if(state.pendingAdvance){showScreen('game');showStageComplete()}else if(state.pendingChest)startChest(state.pendingChest);else if(state.pendingCooldown)showWait();
+})();
+</script></body></html>
